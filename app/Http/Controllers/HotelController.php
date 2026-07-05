@@ -96,4 +96,16 @@ class HotelController extends Controller
         $hotel->delete();
         return redirect()->route('hotels.index')->with('success', 'Hotel Deleted Successfully');
     }
+
+    // HotelController.php ထဲမှာ အောက်ဆုံးနား သို့မဟုတ် ကြိုက်တဲ့နေရာမှာ ထည့်ပေးပါ
+
+    public function complete($id)
+    {
+        $hotel = Hotel::findOrFail($id);
+        $hotel->update([
+            'hotel_status' => 'confirm'
+        ]);
+
+        return redirect()->route('hotels.index')->with('success', 'Hotel Status Confirmed Successfully');
+    }
 }

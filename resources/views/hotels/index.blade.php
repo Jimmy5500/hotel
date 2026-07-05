@@ -60,6 +60,16 @@
 
         <td class="">
 
+            @if ($data->hotel_status =='pending')
+            <form action='{{route('hotels.complete',$data->hotel_id)}}' method="POST" class='d-inline'>
+                @method('PUT')
+                @csrf
+                <button class="btn btn-success">Confirm</button>
+
+            </form>
+
+            @endif
+
              <a href="{{route('hotels.show',$data->hotel_id)}}" class="btn btn-info">View</a>
 
             <a href="{{route('hotels.edit',$data->hotel_id)}}" class="btn btn-warning">Edit</a>
